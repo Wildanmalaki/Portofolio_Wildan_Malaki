@@ -263,10 +263,6 @@ button:focus-visible {
   animation: ticker-scroll 40s linear infinite;
 }
 
-.ticker:hover .ticker__track {
-  animation-play-state: paused;
-}
-
 .ticker__group {
   display: flex;
   flex: none;
@@ -435,11 +431,19 @@ button:focus-visible {
   line-height: 1.4;
 }
 
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .works__group[aria-labelledby="works-apps-title"] .works__projects > .project-card {
+@media (prefers-reduced-motion: no-preference) {
+  .works__group[aria-labelledby="works-apps-title"] .works__projects > .project-card,
+  .works__group[aria-labelledby="works-web-title"] .works__projects > .web-panel {
     position: sticky;
-    align-self: start;
     transform-origin: top center;
+  }
+
+  .works__group[aria-labelledby="works-apps-title"] .works__projects > .project-card {
+    align-self: start;
+  }
+
+  .works__group[aria-labelledby="works-web-title"] .works__projects > .web-panel {
+    align-self: stretch;
   }
 }
 
@@ -447,7 +451,7 @@ button:focus-visible {
   position: relative;
   display: grid;
   min-width: 0;
-  height: 520px;
+  height: 536px;
   grid-template-columns: minmax(0, 1fr) 496px;
   align-items: start;
   gap: 24px;
@@ -669,7 +673,10 @@ button:focus-visible {
   background: #fff;
 }
 
-.browser-frame__screen--logo,
+.browser-frame__screen--logo {
+  aspect-ratio: 2.2 / 1;
+}
+
 .browser-frame__screen--placeholder {
   min-height: 200px;
 }
@@ -697,7 +704,7 @@ button:focus-visible {
 
 .project-card__phones {
   position: absolute;
-  top: 38px;
+  top: 22px;
   right: 28px;
   display: grid;
   grid-template-columns: repeat(2, 240px);
@@ -708,17 +715,13 @@ button:focus-visible {
   min-width: 0;
 }
 
-.project-card__phone--offset {
-  margin-top: 60px;
-}
-
 .phone-frame {
   width: 240px;
   height: 490px;
   box-sizing: border-box;
   overflow: hidden;
   padding: 8px;
-  border-radius: 40px;
+  border-radius: 12% / 6%;
   background: #0a0b0e;
 }
 
@@ -1306,6 +1309,11 @@ button:focus-visible {
     gap: 24px;
   }
 
+  .works__group[aria-labelledby="works-apps-title"] .works__projects > .project-card,
+  .works__group[aria-labelledby="works-web-title"] .works__projects > .web-panel {
+    align-self: stretch;
+  }
+
   .project-card {
     height: auto;
     grid-template-columns: minmax(0, 1fr);
@@ -1434,6 +1442,66 @@ button:focus-visible {
     transform: none;
   }
 
+  .ticker__track {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .works--motion-ready .project-card,
+  .works--motion-ready .web-panel {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.97;
+    transition:
+      opacity 750ms ease,
+      translate 750ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      scale 750ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .works--motion-ready .project-card__phone,
+  .works--motion-ready .browser-frame {
+    opacity: 0;
+    translate: 0 36px;
+    scale: 0.92;
+    transition:
+      opacity 700ms ease,
+      translate 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      scale 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .works--motion-ready .project-card__phone:nth-child(2),
+  .works--motion-ready .web-panel .browser-frame {
+    transition-delay: 120ms;
+  }
+
+  .works--motion-ready .network-gallery__item {
+    opacity: 0;
+    translate: 0 24px;
+    transition:
+      opacity 600ms ease,
+      translate 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .works--motion-ready .project-card.is-revealed,
+  .works--motion-ready .web-panel.is-revealed {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  .works--motion-ready .project-card__phone.is-revealed,
+  .works--motion-ready .browser-frame.is-revealed {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  .works--motion-ready .network-gallery__item.is-revealed {
+    opacity: 1;
+    translate: 0 0;
+  }
+
   .journey__timeline::before,
   .journey__marker {
     transform: none;
@@ -1448,7 +1516,4 @@ button:focus-visible {
     transition: none;
   }
 
-  .ticker__track {
-    animation: none;
-  }
 }

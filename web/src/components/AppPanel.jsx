@@ -35,14 +35,7 @@ function AppPanel({ project }) {
       >
         {/* Setiap nilai null tetap memakai placeholder Screenshot menyusul. */}
         {project.screens.map((screen, index) => (
-          <div
-            className={
-              index === 1
-                ? 'project-card__phone project-card__phone--offset'
-                : 'project-card__phone'
-            }
-            key={`${project.name}-${index}`}
-          >
+          <div className="project-card__phone" key={`${project.name}-${index}`}>
             <PhoneFrame
               projectName={project.name}
               screen={screen}

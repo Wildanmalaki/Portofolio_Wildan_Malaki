@@ -29,6 +29,32 @@ function ScrollEffects() {
     let heroPortrait = null
     let panelGroups = []
     let parallaxFrames = []
+    let revealObserver = null
+
+    if (
+      !motionPreference.matches &&
+      works &&
+      'IntersectionObserver' in window
+    ) {
+      works.classList.add('works--motion-ready')
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle(
+              'is-revealed',
+              entry.isIntersecting,
+            )
+          })
+        },
+        { threshold: 0.08, rootMargin: '80px 0px' },
+      )
+
+      works
+        .querySelectorAll(
+          '.project-card, .project-card__phone, .web-panel, .browser-frame, .network-gallery__item',
+        )
+        .forEach((element) => revealObserver.observe(element))
+    }
 
     function clearEffects() {
       heroPortrait?.style.removeProperty('transform')
@@ -58,12 +84,14 @@ function ScrollEffects() {
       panelGroups = []
       parallaxFrames = []
 
-      if (motionPreference.matches || !desktopViewport.matches || !works) {
+      if (motionPreference.matches || !works) {
         return
       }
 
-      heroPortrait = document.querySelector('.hero__portrait')
-      heroPortrait?.style.setProperty('will-change', 'transform')
+      if (desktopViewport.matches) {
+        heroPortrait = document.querySelector('.hero__portrait')
+        heroPortrait?.style.setProperty('will-change', 'transform')
+      }
 
       const panelPositions = new Map()
       const projectGroups = works.querySelectorAll('.works__projects')
@@ -71,9 +99,12 @@ function ScrollEffects() {
       projectGroups.forEach((group) => {
         const groupTop = group.getBoundingClientRect().top + window.scrollY
         const gap = Number.parseFloat(getComputedStyle(group).rowGap) || 0
-        const isAppGroup =
-          group.closest('.works__group')?.getAttribute('aria-labelledby') ===
-          'works-apps-title'
+        const groupLabelledBy = group
+          .closest('.works__group')
+          ?.getAttribute('aria-labelledby')
+        const isStackedGroup =
+          groupLabelledBy === 'works-apps-title' ||
+          groupLabelledBy === 'works-web-title'
         const panels = Array.from(group.children)
         let panelTop = groupTop
 
@@ -85,12 +116,12 @@ function ScrollEffects() {
             stickyTop: 24 + 16 * index,
           }
 
-          if (isAppGroup) {
+          if (isStackedGroup) {
             panel.style.top = `${metric.stickyTop}px`
             panel.style.zIndex = String(index + 1)
           }
 
-          if (isAppGroup && index < panels.length - 1) {
+          if (isStackedGroup && index < panels.length - 1) {
             panel.style.transformOrigin = 'top center'
             panel.style.willChange = 'transform'
           }
@@ -100,7 +131,7 @@ function ScrollEffects() {
           return metric
         })
 
-        if (isAppGroup) {
+        if (isStackedGroup) {
           panelGroups.push(metrics)
         }
       })
@@ -113,13 +144,13 @@ function ScrollEffects() {
       )
 
       parallaxFrames = [
-        ...appFrames.map((element, index) => ({
+        ...appFrames.map((element) => ({
           element,
-          factor: index % 2 === 0 ? 0.04 : 0.08,
+          factor: 0.04,
         })),
-        ...browserFrames.map((element, index) => ({
+        ...browserFrames.map((element) => ({
           element,
-          factor: 0.04 + index * 0.02,
+          factor: 0.04,
         })),
       ].flatMap(({ element, factor }) => {
         const panel = element.closest('.project-card, .web-panel')
@@ -130,15 +161,12 @@ function ScrollEffects() {
         }
 
         const offsetTop = getOffsetWithin(element, panel)
-        const isBrowserFrame = element.classList.contains('browser-frame')
-        const maxOffset = isBrowserFrame
-          ? Math.max(
-              0,
-              panelMetric.height - offsetTop - element.offsetHeight,
-            )
-          : Number.POSITIVE_INFINITY
+        const maxOffset = Math.max(
+          0,
+          panelMetric.height - offsetTop - element.offsetHeight - 16,
+        )
 
-        if (isBrowserFrame && maxOffset === 0) {
+        if (maxOffset === 0) {
           return []
         }
 
@@ -158,16 +186,19 @@ function ScrollEffects() {
     function render() {
       animationFrame = 0
 
-      if (motionPreference.matches || !desktopViewport.matches) {
+      if (motionPreference.matches) {
         return
       }
 
       const scrollY = window.scrollY
       const viewportHeight = window.innerHeight
 
-      if (heroPortrait) {
-        const offset = Math.min(scrollY * 0.08, 60)
-        heroPortrait.style.transform = `translate(-50%, ${offset}px)`
+      if (desktopViewport.matches) {
+        if (heroPortrait) {
+          const offset = Math.min(scrollY * 0.08, 60)
+          heroPortrait.style.transform = `translate(-50%, ${offset}px)`
+        }
+
       }
 
       panelGroups.forEach((panels) => {
@@ -182,7 +213,9 @@ function ScrollEffects() {
             nextPanel.top - (panel.stickyTop + panel.height)
           const end = nextPanel.top - nextPanel.stickyTop
           const progress =
-            end > start ? clamp((scrollY - start) / (end - start), 0, 1) : 1
+            end > start
+              ? clamp((scrollY - start) / (end - start), 0, 1)
+              : 1
           const scale = 1 - 0.06 * progress
 
           panel.element.style.transform = `scale(${scale})`
@@ -259,6 +292,11 @@ function ScrollEffects() {
         handleMotionPreferenceChange,
       )
       stop()
+      revealObserver?.disconnect()
+      works?.classList.remove('works--motion-ready')
+      works
+        ?.querySelectorAll('.is-revealed')
+        .forEach((element) => element.classList.remove('is-revealed'))
     }
   }, [])
 

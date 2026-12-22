@@ -1,22 +1,21 @@
 // image, file, dan verifyUrl dapat bernilai null jika aset atau tautannya belum tersedia.
 export const certifications = [
   {
-    title: "Keamanan dan Pertahanan Siber Indonesia",
-    issuer: "Masyarakat Informatika Sosial Indonesia",
-    image: "webinar-keamanan-pertahanan-siber.jpg",
-    pages: ["webinar-keamanan-pertahanan-siber.jpg"],
-    file: "webinar-keamanan-pertahanan-siber.pdf",
+    title: "Network Administrator Madya",
+    issuer: "BNSP",
+    image: "bnsp-network-administrator-madya.webp",
     verifyUrl: null,
   },
   {
-    title: "Praktik Kerja Industri",
-    issuer: "PT Satria Antaran Prima",
-    image: "magang-pt-satria-antaran-prima.jpg",
-    pages: [
-      "magang-pt-satria-antaran-prima.jpg",
-      "magang-pt-satria-antaran-prima-page-2.jpg",
-    ],
-    file: "magang-pt-satria-antaran-prima.pdf",
+    title: "Network Administrator Muda",
+    issuer: "BNSP",
+    image: null,
+    verifyUrl: null,
+  },
+  {
+    title: "Junior Mobile Programming",
+    issuer: "BNSP",
+    image: "bnsp-junior-mobile-programming.webp",
     verifyUrl: null,
   },
   {
@@ -42,21 +41,22 @@ export const certifications = [
     verifyUrl: null,
   },
   {
-    title: "Network Administrator Madya",
-    issuer: "BNSP",
-    image: "bnsp-network-administrator-madya.webp",
+    title: "Keamanan dan Pertahanan Siber Indonesia",
+    issuer: "Masyarakat Informatika Sosial Indonesia",
+    image: "webinar-keamanan-pertahanan-siber.jpg",
+    pages: ["webinar-keamanan-pertahanan-siber.jpg"],
+    file: "webinar-keamanan-pertahanan-siber.pdf",
     verifyUrl: null,
   },
   {
-    title: "Network Administrator Muda",
-    issuer: "BNSP",
-    image: null,
-    verifyUrl: null,
-  },
-  {
-    title: "Junior Mobile Programming",
-    issuer: "BNSP",
-    image: "bnsp-junior-mobile-programming.webp",
+    title: "Praktik Kerja Industri",
+    issuer: "PT Satria Antaran Prima",
+    image: "magang-pt-satria-antaran-prima.jpg",
+    pages: [
+      "magang-pt-satria-antaran-prima.jpg",
+      "magang-pt-satria-antaran-prima-page-2.jpg",
+    ],
+    file: "magang-pt-satria-antaran-prima.pdf",
     verifyUrl: null,
   },
   {
@@ -66,10 +66,10 @@ export const certifications = [
     verifyUrl: null,
   },
   {
-    title: "Belajar Dasar AI",
+    title: "Belajar Penggunaan Generative AI",
     issuer: "Dicoding",
-    image: "dicoding-belajar-dasar-ai.webp",
-    verifyUrl: "https://www.dicoding.com/certificates/KEXL2D1QWZG2",
+    image: "dicoding-generative-ai.webp",
+    verifyUrl: "https://www.dicoding.com/certificates/72ZDJK8EVZYW",
   },
   {
     title: "AI Praktis untuk Produktivitas",
@@ -78,10 +78,10 @@ export const certifications = [
     verifyUrl: "https://www.dicoding.com/certificates/1RXYWQNYQZVM",
   },
   {
-    title: "Belajar Penggunaan Generative AI",
+    title: "Belajar Dasar AI",
     issuer: "Dicoding",
-    image: "dicoding-generative-ai.webp",
-    verifyUrl: "https://www.dicoding.com/certificates/72ZDJK8EVZYW",
+    image: "dicoding-belajar-dasar-ai.webp",
+    verifyUrl: "https://www.dicoding.com/certificates/KEXL2D1QWZG2",
   },
   {
     title: "Mengenal Pemrograman Komputer",

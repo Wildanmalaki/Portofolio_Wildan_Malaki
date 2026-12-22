@@ -4,6 +4,9 @@ import { getLenis } from '../smoothScroll.js'
 function CertLightbox({ certification, onClose, triggerRef }) {
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
+  const pages =
+    certification.pages ??
+    (certification.image ? [certification.image] : [])
 
   useEffect(() => {
     const previousBodyOverflow = document.body.style.overflow
@@ -87,14 +90,23 @@ function CertLightbox({ certification, onClose, triggerRef }) {
         >
           Tutup
         </button>
-        {certification.image ? (
-          <img
-            className="cert-lightbox__image"
-            src={`/certs/${certification.image}`}
-            alt={`Sertifikat ${certification.title}`}
-            width="300"
-            height="220"
-            loading="lazy"
+        {pages.length > 0 ? (
+          <div className="cert-lightbox__pages" data-lenis-prevent>
+            {pages.map((image, index) => (
+              <img
+                className="cert-lightbox__image"
+                key={image}
+                src={`/certs/${image}`}
+                alt={`Sertifikat ${certification.title}, halaman ${index + 1}`}
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            ))}
+          </div>
+        ) : certification.file ? (
+          <iframe
+            className="cert-lightbox__document"
+            src={`/certs/${certification.file}#toolbar=0&navpanes=0`}
+            title={`Dokumen sertifikat ${certification.title}`}
           />
         ) : (
           <div className="cert-lightbox__placeholder">Menyusul</div>
@@ -114,6 +126,16 @@ function CertLightbox({ certification, onClose, triggerRef }) {
               rel="noopener noreferrer"
             >
               Buka halaman verifikasi
+            </a>
+          )}
+          {certification.file && (
+            <a
+              className="cert-lightbox__verify"
+              href={`/certs/${certification.file}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka PDF di tab baru
             </a>
           )}
         </div>

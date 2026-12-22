@@ -55,7 +55,9 @@ function Certificates() {
                   loading="lazy"
                 />
               ) : (
-                <span className="certificate-tile__placeholder">Menyusul</span>
+                <span className="certificate-tile__placeholder">
+                  {certification.file ? 'Sertifikat PDF' : 'Menyusul'}
+                </span>
               )}
               <span className="certificate-tile__title">
                 {certification.title}

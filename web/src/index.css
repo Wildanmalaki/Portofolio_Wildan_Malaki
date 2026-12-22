@@ -912,7 +912,7 @@ button:focus-visible {
 
 @media (hover: hover) {
   .certificate-tile__image {
-    transition: object-position 600ms ease-in-out;
+    transition: object-position 2.4s ease-in-out;
   }
 
   .certificate-tile:hover .certificate-tile__image,
@@ -920,7 +920,6 @@ button:focus-visible {
     outline: 3px solid #0e0f13;
     outline-offset: -3px;
     object-position: bottom;
-    transition-duration: 2.4s;
   }
 }
 
@@ -951,30 +950,32 @@ button:focus-visible {
   z-index: 30;
   inset: 0;
   display: grid;
-  overflow-y: auto;
+  overflow: hidden;
   place-items: center;
   box-sizing: border-box;
-  padding: 24px;
+  padding: 16px;
   background: rgb(14 15 19 / 88%);
 }
 
 .cert-lightbox__dialog {
   position: relative;
   display: grid;
-  width: min(100%, 960px);
-  max-height: calc(100vh - 48px);
-  gap: 24px;
-  overflow-y: auto;
+  width: min(100%, 1400px);
+  height: calc(100vh - 32px);
+  max-height: 1000px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  overflow: hidden;
   box-sizing: border-box;
-  padding: 32px;
-  background: #fff;
+  padding: 8px;
+  background: transparent;
 }
 
 .cert-lightbox__close {
   justify-self: end;
   padding: 8px 0;
   border: 0;
-  color: #0e0f13;
+  color: #fff;
   background: transparent;
   font: 500 18px/1.4 var(--font-sans);
   text-decoration: underline;
@@ -982,22 +983,42 @@ button:focus-visible {
   cursor: pointer;
 }
 
+.cert-lightbox__pages {
+  display: grid;
+  min-height: 0;
+  gap: 12px;
+  overflow-y: auto;
+  justify-items: center;
+  align-content: start;
+  overscroll-behavior: contain;
+  scrollbar-color: #9aa2b3 transparent;
+}
+
 .cert-lightbox__image,
 .cert-lightbox__placeholder {
   display: block;
   width: 100%;
-  max-height: 65vh;
-  aspect-ratio: 15 / 11;
+  max-width: 1400px;
+  height: auto;
+  aspect-ratio: auto;
   object-fit: contain;
-  object-position: top;
+  object-position: center;
+}
+
+.cert-lightbox__document {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
 }
 
 .cert-lightbox__placeholder {
   display: grid;
-  min-height: 220px;
+  min-height: 320px;
   place-items: center;
-  border: 1px dashed #3f4453;
-  color: #3f4453;
+  border: 1px dashed #9aa2b3;
+  color: #fff;
   font-size: 20px;
 }
 
@@ -1010,7 +1031,7 @@ button:focus-visible {
 
 .cert-lightbox__title {
   margin: 0;
-  color: #0e0f13;
+  color: #fff;
   font-family: var(--font-condensed);
   font-size: clamp(32px, 5.2vw, 56px);
   font-weight: 700;
@@ -1020,13 +1041,13 @@ button:focus-visible {
 
 .cert-lightbox__issuer {
   margin: 8px 0 0;
-  color: #4a5060;
+  color: #d3d7e0;
   font-size: 18px;
 }
 
 .cert-lightbox__verify {
   flex: none;
-  color: #2140d8;
+  color: #fff;
   font-size: 18px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1416,19 +1437,24 @@ button:focus-visible {
   }
 
   .cert-lightbox {
-    padding: 16px;
+    padding: 8px;
   }
 
   .cert-lightbox__dialog {
-    max-height: calc(100vh - 32px);
-    gap: 16px;
-    padding: 20px;
+    height: calc(100vh - 16px);
+    max-height: calc(100vh - 16px);
+    gap: 8px;
+    padding: 4px;
   }
 
   .cert-lightbox__details {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 8px;
+  }
+
+  .cert-lightbox__title {
+    font-size: clamp(24px, 7vw, 32px);
   }
 
   .ticker__item {
@@ -1444,6 +1470,18 @@ button:focus-visible {
 
   .ticker__track {
     animation: none;
+  }
+
+  .journey__timeline::before,
+  .journey__marker,
+  .certificate-tile__image,
+  a {
+    transition: none;
+  }
+
+  .journey__timeline::before,
+  .journey__marker {
+    transform: none;
   }
 }
 
@@ -1500,20 +1538,6 @@ button:focus-visible {
   .works--motion-ready .network-gallery__item.is-revealed {
     opacity: 1;
     translate: 0 0;
-  }
-
-  .journey__timeline::before,
-  .journey__marker {
-    transform: none;
-    transition: none;
-  }
-
-  .certificate-tile__image {
-    transition: none;
-  }
-
-  a {
-    transition: none;
   }
 
 }
